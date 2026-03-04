@@ -81,13 +81,12 @@ class RTCDataChannelWeb extends RTCDataChannel {
   }
 
   @override
-  Future<void> send(RTCDataChannelMessage message) {
+  void send(RTCDataChannelMessage message) {
     if (!message.isBinary) {
       _jsDc.send(message.text.toJS);
     } else {
       _jsDc.send(message.binary.toJS);
     }
-    return Future.value();
   }
 
   @override

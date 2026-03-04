@@ -15,7 +15,7 @@ import 'rtc_rtp_sender_impl.dart';
 import 'utils.dart';
 
 const _WEB_WORKER_PREFIX =
-    String.fromEnvironment('DART_WEBRTC_WEB_WORKER_PREFIX', defaultValue:  '');
+    String.fromEnvironment('DART_WEBRTC_WEB_WORKER_PREFIX', defaultValue: '');
 
 extension type RTCInsertableStreams._(JSObject _) implements JSObject {
   external web.WritableStream get writable;
@@ -140,8 +140,7 @@ class KeyProviderImpl implements KeyProvider {
           if (options.uncryptedMagicBytes != null)
             'uncryptedMagicBytes': base64Encode(options.uncryptedMagicBytes!),
           'keyRingSize': options.keyRingSize,
-          'discardFrameWhenCryptorNotReady':
-              options.discardFrameWhenCryptorNotReady,
+          'discardFrameWhenCryptorNotReady': options.discardFrameWhenCryptorNotReady,
         },
       }.jsify(),
     );
@@ -237,8 +236,7 @@ class KeyProviderImpl implements KeyProvider {
         return event.msgId == msgId;
       },
       duration: Duration(seconds: 5),
-      onTimeout: () =>
-          throw Exception('waiting for ratchetKey on msg timed out'),
+      onTimeout: () => throw Exception('waiting for ratchetKey on msg timed out'),
     );
 
     return base64Decode(res.data['newKey']);
@@ -266,8 +264,7 @@ class KeyProviderImpl implements KeyProvider {
         return event.msgId == msgId;
       },
       duration: Duration(seconds: 5),
-      onTimeout: () =>
-          throw Exception('waiting for exportKey on msg timed out'),
+      onTimeout: () => throw Exception('waiting for exportKey on msg timed out'),
     );
 
     return base64Decode(res.data['exportedKey']);
@@ -291,8 +288,7 @@ class KeyProviderImpl implements KeyProvider {
         return event.msgId == msgId;
       },
       duration: Duration(seconds: 5),
-      onTimeout: () =>
-          throw Exception('waiting for exportSharedKey on msg timed out'),
+      onTimeout: () => throw Exception('waiting for exportSharedKey on msg timed out'),
     );
 
     return base64Decode(res.data['exportedKey']);
@@ -315,8 +311,7 @@ class KeyProviderImpl implements KeyProvider {
         return event.msgId == msgId;
       },
       duration: Duration(seconds: 5),
-      onTimeout: () =>
-          throw Exception('waiting for ratchetSharedKey on msg timed out'),
+      onTimeout: () => throw Exception('waiting for ratchetSharedKey on msg timed out'),
     );
 
     return base64Decode(res.data['newKey']);
@@ -341,8 +336,7 @@ class KeyProviderImpl implements KeyProvider {
         return event.msgId == msgId;
       },
       duration: Duration(seconds: 5),
-      onTimeout: () =>
-          throw Exception('waiting for setSharedKey on msg timed out'),
+      onTimeout: () => throw Exception('waiting for setSharedKey on msg timed out'),
     );
   }
 
@@ -364,8 +358,7 @@ class KeyProviderImpl implements KeyProvider {
         return event.msgId == msgId;
       },
       duration: Duration(seconds: 5),
-      onTimeout: () =>
-          throw Exception('waiting for setSifTrailer on msg timed out'),
+      onTimeout: () => throw Exception('waiting for setSifTrailer on msg timed out'),
     );
   }
 }
@@ -397,23 +390,19 @@ class FrameCryptorFactoryImpl implements FrameCryptorFactory {
               frameCryptorState = FrameCryptorState.FrameCryptorStateOk;
               break;
             case 'decryptError':
-              frameCryptorState =
-                  FrameCryptorState.FrameCryptorStateDecryptionFailed;
+              frameCryptorState = FrameCryptorState.FrameCryptorStateDecryptionFailed;
               break;
             case 'encryptError':
-              frameCryptorState =
-                  FrameCryptorState.FrameCryptorStateEncryptionFailed;
+              frameCryptorState = FrameCryptorState.FrameCryptorStateEncryptionFailed;
               break;
             case 'missingKey':
               frameCryptorState = FrameCryptorState.FrameCryptorStateMissingKey;
               break;
             case 'internalError':
-              frameCryptorState =
-                  FrameCryptorState.FrameCryptorStateInternalError;
+              frameCryptorState = FrameCryptorState.FrameCryptorStateInternalError;
               break;
             case 'keyRatcheted':
-              frameCryptorState =
-                  FrameCryptorState.FrameCryptorStateKeyRatcheted;
+              frameCryptorState = FrameCryptorState.FrameCryptorStateKeyRatcheted;
               break;
           }
           frameCryptor?.onFrameCryptorStateChanged?.call(
@@ -432,8 +421,7 @@ class FrameCryptorFactoryImpl implements FrameCryptorFactory {
     worker.addEventListener('error', onError.toJS, false.toJS);
   }
 
-  static final FrameCryptorFactoryImpl instance =
-      FrameCryptorFactoryImpl._internal();
+  static final FrameCryptorFactoryImpl instance = FrameCryptorFactoryImpl._internal();
 
   late web.Worker worker;
   final Map<String, FrameCryptor> _frameCryptors = {};
@@ -479,8 +467,8 @@ class FrameCryptorFactoryImpl implements FrameCryptorFactory {
 
       jsReceiver.transform = web.RTCRtpScriptTransform(worker, options.jsify());
     } else {
-      var insertableStreams = jsReceiver.getProperty('insertableStreams'.toJS)
-          as RTCInsertableStreams?;
+      var insertableStreams =
+          jsReceiver.getProperty('insertableStreams'.toJS) as RTCInsertableStreams?;
 
       var exist = insertableStreams != null;
 
@@ -554,8 +542,8 @@ class FrameCryptorFactoryImpl implements FrameCryptorFactory {
       print('object: ${options['keyProviderId']}');
       jsSender.transform = web.RTCRtpScriptTransform(worker, options.jsify());
     } else {
-      var insertableStreams = jsSender.getProperty('insertableStreams'.toJS)
-          as RTCInsertableStreams?;
+      var insertableStreams =
+          jsSender.getProperty('insertableStreams'.toJS) as RTCInsertableStreams?;
 
       var exist = insertableStreams != null;
 

@@ -39,8 +39,7 @@ class RTCPeerConnectionWeb extends RTCPeerConnection {
     _jsPc.addEventListener('icecandidate', onIceCandidateCb.toJS);
 
     void Function(JSAny) onIceConnectionStateChange = (_) {
-      _iceConnectionState =
-          iceConnectionStateForString(_jsPc.iceConnectionState);
+      _iceConnectionState = iceConnectionStateForString(_jsPc.iceConnectionState);
       onIceConnectionState?.call(_iceConnectionState!);
 
       if (web.Device.isFirefox) {
@@ -49,24 +48,19 @@ class RTCPeerConnectionWeb extends RTCPeerConnection {
             _connectionState = RTCPeerConnectionState.RTCPeerConnectionStateNew;
             break;
           case RTCIceConnectionState.RTCIceConnectionStateChecking:
-            _connectionState =
-                RTCPeerConnectionState.RTCPeerConnectionStateConnecting;
+            _connectionState = RTCPeerConnectionState.RTCPeerConnectionStateConnecting;
             break;
           case RTCIceConnectionState.RTCIceConnectionStateConnected:
-            _connectionState =
-                RTCPeerConnectionState.RTCPeerConnectionStateConnected;
+            _connectionState = RTCPeerConnectionState.RTCPeerConnectionStateConnected;
             break;
           case RTCIceConnectionState.RTCIceConnectionStateFailed:
-            _connectionState =
-                RTCPeerConnectionState.RTCPeerConnectionStateFailed;
+            _connectionState = RTCPeerConnectionState.RTCPeerConnectionStateFailed;
             break;
           case RTCIceConnectionState.RTCIceConnectionStateDisconnected:
-            _connectionState =
-                RTCPeerConnectionState.RTCPeerConnectionStateDisconnected;
+            _connectionState = RTCPeerConnectionState.RTCPeerConnectionStateDisconnected;
             break;
           case RTCIceConnectionState.RTCIceConnectionStateClosed:
-            _connectionState =
-                RTCPeerConnectionState.RTCPeerConnectionStateClosed;
+            _connectionState = RTCPeerConnectionState.RTCPeerConnectionStateClosed;
             break;
           default:
             break;
@@ -75,8 +69,7 @@ class RTCPeerConnectionWeb extends RTCPeerConnection {
       }
     };
 
-    _jsPc.addEventListener(
-        'iceconnectionstatechange', onIceConnectionStateChange.toJS);
+    _jsPc.addEventListener('iceconnectionstatechange', onIceConnectionStateChange.toJS);
 
     void Function(JSAny) onIceGatheringStateChange = (_) {
       _iceGatheringState = iceGatheringStateforString(_jsPc.iceGatheringState);
@@ -97,8 +90,7 @@ class RTCPeerConnectionWeb extends RTCPeerConnection {
         _connectionState = peerConnectionStateForString(_jsPc.connectionState);
         onConnectionState?.call(_connectionState!);
       };
-      _jsPc.addEventListener(
-          'connectionstatechange', onConnectionStateChange.toJS);
+      _jsPc.addEventListener('connectionstatechange', onConnectionStateChange.toJS);
     }
 
     void Function(JSAny) onNegotationNeeded = (_) {
@@ -107,17 +99,14 @@ class RTCPeerConnectionWeb extends RTCPeerConnection {
 
     _jsPc.addEventListener('negotiationneeded', onNegotationNeeded.toJS);
 
-    void Function(web.RTCTrackEvent) onTrackEvent =
-        (web.RTCTrackEvent trackEvent) {
+    void Function(web.RTCTrackEvent) onTrackEvent = (web.RTCTrackEvent trackEvent) {
       onTrack?.call(
         RTCTrackEvent(
             track: MediaStreamTrackWeb(trackEvent.track),
             receiver: RTCRtpReceiverWeb(trackEvent.receiver),
-            transceiver:
-                RTCRtpTransceiverWeb.fromJsObject(trackEvent.transceiver),
+            transceiver: RTCRtpTransceiverWeb.fromJsObject(trackEvent.transceiver),
             streams: trackEvent.streams.toDart
-                .map((dynamic stream) =>
-                    MediaStreamWeb(stream, _peerConnectionId))
+                .map((dynamic stream) => MediaStreamWeb(stream, _peerConnectionId))
                 .toList()),
       );
     };
@@ -164,24 +153,19 @@ class RTCPeerConnectionWeb extends RTCPeerConnection {
           _connectionState = RTCPeerConnectionState.RTCPeerConnectionStateNew;
           break;
         case RTCIceConnectionState.RTCIceConnectionStateChecking:
-          _connectionState =
-              RTCPeerConnectionState.RTCPeerConnectionStateConnecting;
+          _connectionState = RTCPeerConnectionState.RTCPeerConnectionStateConnecting;
           break;
         case RTCIceConnectionState.RTCIceConnectionStateConnected:
-          _connectionState =
-              RTCPeerConnectionState.RTCPeerConnectionStateConnected;
+          _connectionState = RTCPeerConnectionState.RTCPeerConnectionStateConnected;
           break;
         case RTCIceConnectionState.RTCIceConnectionStateFailed:
-          _connectionState =
-              RTCPeerConnectionState.RTCPeerConnectionStateFailed;
+          _connectionState = RTCPeerConnectionState.RTCPeerConnectionStateFailed;
           break;
         case RTCIceConnectionState.RTCIceConnectionStateDisconnected:
-          _connectionState =
-              RTCPeerConnectionState.RTCPeerConnectionStateDisconnected;
+          _connectionState = RTCPeerConnectionState.RTCPeerConnectionStateDisconnected;
           break;
         case RTCIceConnectionState.RTCIceConnectionStateClosed:
-          _connectionState =
-              RTCPeerConnectionState.RTCPeerConnectionStateClosed;
+          _connectionState = RTCPeerConnectionState.RTCPeerConnectionStateClosed;
           break;
         default:
           break;
@@ -221,8 +205,7 @@ class RTCPeerConnectionWeb extends RTCPeerConnection {
   }
 
   @override
-  Future<RTCSessionDescription> createOffer(
-      [Map<String, dynamic>? constraints]) async {
+  Future<RTCSessionDescription> createOffer([Map<String, dynamic>? constraints]) async {
     final args = <String, dynamic>{};
     if (constraints != null) {
       for (var key in constraints.keys) {
@@ -235,8 +218,7 @@ class RTCPeerConnectionWeb extends RTCPeerConnection {
   }
 
   @override
-  Future<RTCSessionDescription> createAnswer(
-      [Map<String, dynamic>? constraints]) async {
+  Future<RTCSessionDescription> createAnswer([Map<String, dynamic>? constraints]) async {
     final args = <String, dynamic>{};
     if (constraints != null) {
       for (var key in constraints.keys) {
@@ -250,8 +232,7 @@ class RTCPeerConnectionWeb extends RTCPeerConnection {
   @override
   Future<void> addStream(MediaStream stream) {
     var _native = stream as MediaStreamWeb;
-    _localStreams.putIfAbsent(
-        stream.id, () => MediaStreamWeb(_native.jsStream, _peerConnectionId));
+    _localStreams.putIfAbsent(stream.id, () => MediaStreamWeb(_native.jsStream, _peerConnectionId));
 
     _jsPc.addStream(stream.jsStream);
 
@@ -345,15 +326,11 @@ class RTCPeerConnectionWeb extends RTCPeerConnection {
       _jsPc.getLocalStreams().toDart.map((e) => _localStreams[e.id]!).toList();
 
   @override
-  List<MediaStream> getRemoteStreams() => _jsPc
-      .getRemoteStreams()
-      .toDart
-      .map((e) => MediaStreamWeb(e, _peerConnectionId))
-      .toList();
+  List<MediaStream> getRemoteStreams() =>
+      _jsPc.getRemoteStreams().toDart.map((e) => MediaStreamWeb(e, _peerConnectionId)).toList();
 
   @override
-  Future<RTCDataChannel> createDataChannel(
-      String label, RTCDataChannelInit dataChannelDict) {
+  Future<RTCDataChannel> createDataChannel(String label, RTCDataChannelInit dataChannelDict) {
     var dcInit = web.RTCDataChannelInit(
       id: dataChannelDict.id,
       ordered: dataChannelDict.ordered,
@@ -414,8 +391,7 @@ class RTCPeerConnectionWeb extends RTCPeerConnection {
       RTCSessionDescription(sd?.sdp, sd?.type);
 
   @override
-  Future<RTCRtpSender> addTrack(MediaStreamTrack track,
-      [MediaStream? stream]) async {
+  Future<RTCRtpSender> addTrack(MediaStreamTrack track, [MediaStream? stream]) async {
     var jStream = (stream as MediaStreamWeb).jsStream;
     var jsTrack = (track as MediaStreamTrackWeb).jsTrack;
     var sender = _jsPc.addTrack(jsTrack, jStream);
@@ -480,8 +456,7 @@ class RTCPeerConnectionWeb extends RTCPeerConnection {
     assert(trackOrKind != null, 'track or kind must not be null');
 
     final transceiver = init != null
-        ? _jsPc.addTransceiver(trackOrKind.jsify()!,
-            init.toJsObject() as web.RTCRtpTransceiverInit)
+        ? _jsPc.addTransceiver(trackOrKind.jsify()!, init.toJsObject() as web.RTCRtpTransceiverInit)
         : _jsPc.addTransceiver(trackOrKind.jsify()!);
 
     return RTCRtpTransceiverWeb.fromJsObject(

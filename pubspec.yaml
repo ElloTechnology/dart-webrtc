@@ -13,7 +13,10 @@ dependencies:
   meta: ^1.8.0
   synchronized: ^3.0.0+3
   web: ^1.0.0
-  webrtc_interface: ^1.4.0
+  webrtc_interface:
+    git:
+      url: git@github.com:ElloTechnology/webrtc-interface.git
+      ref: 16ff7fcd8455ce239bd6495f138549f5f4f5f7db
 
 dev_dependencies:
   build_runner: ^2.3.3
