@@ -80,13 +80,19 @@ class RTCDataChannelWeb extends RTCDataChannel {
     return RTCDataChannelMessage.fromBinary(Uint8List(0));
   }
 
+  /// The base class declares [Future<void> send(...)], but we perform the
+  /// operation synchronously and return a pre-completed future. The underlying
+  /// JS RTCDataChannel.send() is itself synchronous, so there is nothing to
+  /// await – treating this as fire-and-forget avoids unnecessary microtask
+  /// overhead on every packet.
   @override
-  void send(RTCDataChannelMessage message) {
+  Future<void> send(RTCDataChannelMessage message) {
     if (!message.isBinary) {
       _jsDc.send(message.text.toJS);
     } else {
       _jsDc.send(message.binary.toJS);
     }
+    return Future.value();
   }
 
   @override
